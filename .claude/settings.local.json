@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(xargs ls *)",
+      "Bash(MSYS_NO_PATHCONV=1 adb shell *)",
+      "Bash(MSYS_NO_PATHCONV=1 adb push *)",
+      "Bash(MSYS_NO_PATHCONV=1 adb devices *)",
+      "Bash(docker run *)",
+      "Bash(echo \"EXIT:$?\")",
+      "Bash(echo \"exit:$?\")",
+      "Bash(echo \"insmod_exit:$?\")",
+      "Bash(echo \"insmod:$?\")",
+      "Bash(echo \"rmmod:$?\")",
+      "Bash(adb push *)",
+      "Bash(adb shell *)",
+      "Bash(adb wait-for-device *)",
+      "Bash(adb pull *)"
+    ]
+  }
+}

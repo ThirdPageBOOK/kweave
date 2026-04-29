@@ -1,0 +1,59 @@
+# Compiled binaries
+*.ko
+*.o
+*.mod.o
+*.mod.c
+*.cmd
+*.symvers
+*.order
+*.lto.o
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+
+# Build artifacts
+build/
+out/
+dist/
+
+# Gradle
+.gradle/
+local.properties
+
+# Docker
+docker-compose.override.yml
+
+# Logs
+*.log
+logs/
+
+# Archives
+*.zip
+*.tar.gz
+*.tar.bz2
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Kernel headers build
+kernel-headers/.config
+kernel-headers/vmlinux
+kernel-headers/System.map
+
+# Module build artifacts
+module/*.ko
+module/*.o
+module/*.mod.o
+module/*.mod.c
+module/*.cmd
+module/*.symvers
+module/*.order
+module/*.lto.o
+
+# APatch/KernelSU references
+reference/*.zip

@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>个人主页</title>
+<link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg: #000;
+    --surface: #111;
+    --surface2: #1c1c1e;
+    --border: rgba(255,255,255,0.08);
+    --text: #f5f5f7;
+    --muted: #a1a1a6;
+    --accent: #2997ff;
+    --accent2: #30d158;
+  }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, 'SF Pro Display', 'Helvetica Neue', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(0,0,0,0.72);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 0.5px solid var(--border);
+    padding: 0 2rem;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .nav-logo {
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+    cursor: pointer;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6rem 2rem 4rem;
+    max-width: 980px;
+    margin: 0 auto;
+  }
+
+  /* Hero */
+  .hero {
+    text-align: center;
+    padding-top: 8rem;
+    padding-bottom: 4rem;
+  }
+  .hero-eyebrow {
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+  .hero h1 {
+    font-size: clamp(48px, 8vw, 96px);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero p {
+    font-size: clamp(17px, 2.5vw, 21px);
+    color: var(--muted);
+    max-width: 580px;
+    margin: 0 auto 2.5rem;
+    font-weight: 300;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+  .hero-btns {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+  .btn {
+    padding: 12px 24px;
+    border-radius: 980px;
+    font-size: 15px;
+    font-weight: 400;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+  }
+  .btn-primary:hover { background: #0077ed; }
+  .btn-secondary {
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid rgba(41,151,255,0.4);
+  }
+  .btn-secondary:hover { background: rgba(41,151,255,0.1); }
+
+  /* Section headers */
+  .section-label {
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+  .section-sub {
+    font-size: 17px;
+    color: var(--muted);
+    font-weight: 300;
+    max-width: 500px;
+    margin-bottom: 3rem;
+  }
+
+  /* About */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+  .about-card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: 18px;
+    padding: 1.75rem;
+    transition: border-color 0.3s;
+  }
+  .about-card:hover { border-color: rgba(255,255,255,0.2); }
+  .about-card-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--surface2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+    font-size: 20px;
+  }
+  .about-card h3 {
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.2px;
+  }
+  .about-card p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .about-card.wide {
+    grid-column: 1 / -1;
+  }
+
+  /* Blog */
+  .blog-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    border: 0.5px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    margin-top: 1rem;
+  }
+  .blog-item {
+    background: var(--surface);
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: background 0.2s;
+    cursor: pointer;
+    border-bottom: 0.5px solid var(--border);
+  }
+  .blog-item:last-child { border-bottom: none; }
+  .blog-item:hover { background: var(--surface2); }
+  .blog-tag {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 980px;
+    white-space: nowrap;
+    font-weight: 500;
+  }
+  .tag-kernel { background: rgba(41,151,255,0.15); color: var(--accent); }
+  .tag-android { background: rgba(48,209,88,0.15); color: var(--accent2); }
+  .tag-security { background: rgba(255,159,10,0.15); color: #ff9f0a; }
+  .blog-title { font-size: 15px; flex: 1; }
+  .blog-date { font-size: 12px; color: var(--muted); white-space: nowrap; }
+  .blog-arrow { color: var(--muted); font-size: 13px; }
+
+  /* Projects */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 1rem;
+  }
+  .project-card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: 18px;
+    padding: 1.75rem;
+    transition: all 0.3s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(41,151,255,0.4), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .project-card:hover { border-color: rgba(255,255,255,0.2); }
+  .project-card:hover::before { opacity: 1; }
+  .project-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+  }
+  .project-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: var(--surface2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+  }
+  .project-status {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 980px;
+    background: rgba(48,209,88,0.15);
+    color: var(--accent2);
+  }
+  .project-status.wip {
+    background: rgba(255,159,10,0.15);
+    color: #ff9f0a;
+  }
+  .project-card h3 {
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.2px;
+  }
+  .project-card p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+  .project-tags {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .project-tag {
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--surface2);
+    color: var(--muted);
+    font-family: 'SF Mono', monospace;
+  }
+
+  /* Tools */
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  .tool-card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: 14px;
+    padding: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+  .tool-card:hover { border-color: rgba(255,255,255,0.2); background: var(--surface2); }
+  .tool-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: var(--surface2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .tool-info h4 { font-size: 14px; font-weight: 500; margin-bottom: 2px; }
+  .tool-info p { font-size: 12px; color: var(--muted); }
+  .tool-card.coming-soon { opacity: 0.5; }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    border-top: 0.5px solid var(--border);
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .scroll-reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s, transform 0.7s;
+  }
+  .scroll-reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (max-width: 600px) {
+    .about-grid, .projects-grid { grid-template-columns: 1fr; }
+    .about-card.wide { grid-column: auto; }
+    nav { padding: 0 1rem; }
+    .nav-links { gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">404.life</a>
+  <ul class="nav-links">
+    <li><a onclick="scrollTo('about')">关于</a></li>
+    <li><a onclick="scrollTo('blog')">博客</a></li>
+    <li><a onclick="scrollTo('projects')">项目</a></li>
+    <li><a onclick="scrollTo('tools')">功能</a></li>
+  </ul>
+</nav>
+
+<section class="hero" id="hero">
+  <p class="hero-eyebrow">Security Researcher · Android Kernel</p>
+  <h1>探索<span>底层</span>，<br>构建未来</h1>
+  <p>专注于 Android 内核安全、驱动开发与逆向工程。用技术理解世界的运行方式。</p>
+  <div class="hero-btns">
+    <a class="btn btn-primary" onclick="scrollTo('projects')">查看项目</a>
+    <a class="btn btn-secondary" onclick="scrollTo('blog')">技术博客</a>
+  </div>
+</section>
+
+<section id="about">
+  <div class="scroll-reveal">
+    <p class="section-label">关于我</p>
+    <h2 class="section-title">在代码里<br>寻找答案</h2>
+    <p class="section-sub">从大专实训室到独立研究，一直在走自己的路。</p>
+  </div>
+  <div class="about-grid scroll-reveal">
+    <div class="about-card wide">
+      <div class="about-card-icon">⚡</div>
+      <h3>研究方向</h3>
+      <p>Android 内核安全 · GKI 模块开发 · 驱动层漏洞分析 · APK 逆向工程 · 辅助程序设计。喜欢在系统的最底层寻找规律，理解事物真实的运行逻辑。</p>
+    </div>
+    <div class="about-card">
+      <div class="about-card-icon">🔧</div>
+      <h3>技术栈</h3>
+      <p>C · ARM64 汇编 · Linux 内核 · Android 系统 · Python · Shell</p>
+    </div>
+    <div class="about-card">
+      <div class="about-card-icon">📍</div>
+      <h3>当前状态</h3>
+      <p>正在参与西部计划，持续学习，独立构建产品。</p>
+    </div>
+  </div>
+</section>
+
+<section id="blog">
+  <div class="scroll-reveal">
+    <p class="section-label">技术博客</p>
+    <h2 class="section-title">记录每一次<br>突破边界</h2>
+    <p class="section-sub">技术笔记、原理分析、踩坑记录。</p>
+  </div>
+  <div class="blog-list scroll-reveal">
+    <div class="blog-item">
+      <span class="blog-tag tag-kernel">Kernel</span>
+      <span class="blog-title">GKI 5.10 内核模块开发：从零到 inline hook</span>
+      <span class="blog-date">即将发布</span>
+      <span class="blog-arrow">›</span>
+    </div>
+    <div class="blog-item">
+      <span class="blog-tag tag-android">Android</span>
+      <span class="blog-title">SM8475 平台驱动层分析笔记</span>
+      <span class="blog-date">即将发布</span>
+      <span class="blog-arrow">›</span>
+    </div>
+    <div class="blog-item">
+      <span class="blog-tag tag-security">Security</span>
+      <span class="blog-title">bprm_committed_creds：进程凭证的生命周期</span>
+      <span class="blog-date">即将发布</span>
+      <span class="blog-arrow">›</span>
+    </div>
+    <div class="blog-item">
+      <span class="blog-tag tag-android">Android</span>
+      <span class="blog-title">getdents64 hook 实现文件系统级隐藏的原理</span>
+      <span class="blog-date">即将发布</span>
+      <span class="blog-arrow">›</span>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="scroll-reveal">
+    <p class="section-label">项目展示</p>
+    <h2 class="section-title">把想法<br>变成现实</h2>
+    <p class="section-sub">每个项目都是一次真实问题的解决尝试。</p>
+  </div>
+  <div class="projects-grid scroll-reveal">
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-icon">🧵</div>
+        <span class="project-status wip">进行中</span>
+      </div>
+      <h3>kweave</h3>
+      <p>ARM64 GKI 5.10 内核模块，通过 inline hook 实现系统级功能扩展。目标平台：Xiaomi 23046RP50C，骁龙 8+ Gen 1。</p>
+      <div class="project-tags">
+        <span class="project-tag">C</span>
+        <span class="project-tag">ARM64</span>
+        <span class="project-tag">GKI 5.10</span>
+        <span class="project-tag">Android 15</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-icon">🌐</div>
+        <span class="project-status wip">构建中</span>
+      </div>
+      <h3>个人站点</h3>
+      <p>这个网站本身。从零搭建，部署在阿里云，探索独立构建产品的完整链路。</p>
+      <div class="project-tags">
+        <span class="project-tag">HTML</span>
+        <span class="project-tag">Nginx</span>
+        <span class="project-tag">Ubuntu</span>
+        <span class="project-tag">宝塔</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tools">
+  <div class="scroll-reveal">
+    <p class="section-label">功能集成</p>
+    <h2 class="section-title">持续扩展<br>的工具箱</h2>
+    <p class="section-sub">把常用的功能和工具集中在这里，后续持续添加。</p>
+  </div>
+  <div class="tools-grid scroll-reveal">
+    <div class="tool-card">
+      <div class="tool-icon">🔍</div>
+      <div class="tool-info">
+        <h4>APK 分析</h4>
+        <p>在线反编译工具</p>
+      </div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-icon">📝</div>
+      <div class="tool-info">
+        <h4>笔记本</h4>
+        <p>快速记录想法</p>
+      </div>
+    </div>
+    <div class="tool-card coming-soon">
+      <div class="tool-icon">⚙️</div>
+      <div class="tool-info">
+        <h4>内核符号查询</h4>
+        <p>即将上线</p>
+      </div>
+    </div>
+    <div class="tool-card coming-soon">
+      <div class="tool-icon">🛡️</div>
+      <div class="tool-info">
+        <h4>漏洞数据库</h4>
+        <p>即将上线</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 · 用好奇心驱动 · 用代码表达</p>
+</footer>
+
+<script>
+function scrollTo(id) {
+  document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+}
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) e.target.classList.add('visible');
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
